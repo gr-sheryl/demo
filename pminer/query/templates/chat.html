@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Chat</title>
+    <script src="https://kit.fontawesome.com/3c087a02fd.js" crossorigin="anonymous"></script>
+    <script src="{% static 'plugins/echarts/echarts.min.js' %}"></script>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+    <!-- Bulma Version 0.9.x-->
+    <link rel="stylesheet" type="text/css" href="{% static 'plugins/bluma/bulma.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <script async src="https://hm.baidu.com/hm.js?85fad12bb9a6dab448f4eff0a19299a5"></script>
+    <style>
+        body {
+            background-color: #F2F6FA;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar mt-2">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="https://github.com/CGCL-codes/PMiner">
+                    <h1 class="title">XMiner</h1>
+                </a>
+                <span class="navbar-burger burger" data-target="navbarMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="/query/">
+                        <span class="icon">
+                            <i class="fa fa-home"></i>
+                        </span>
+                        <span>Home</span>
+                    </a>
+                    <a class="navbar-item" href="/query/chat/">
+                        <span class="icon">
+                            <i class="fa fa-comments"></i>
+                        </span>
+                        <span>Chat</span>
+                    </a>
+                    <a class="navbar-item" href="/query/config/">
+                        <span class="icon">
+                          <i class="fa fa-clipboard-question"></i>                    </span>
+                        <span>Query</span>
+                    </a>
+                    <a class="navbar-item" href="#">
+                        <span class="icon">
+                            <i class="fa fa-user"></i>
+                        </span>
+                        <span>Contact</span>
+                    </a>
+                    <span class="navbar-item">
+                        <a class="button is-success is-outlined" href="https://github.com/CGCL-codes/PMiner">
+                            <span class="icon">
+                              <i class="fa fa-github"></i>
+                            </span>
+                            <span>Download</span>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="section">
+        <div class="container">
+          <div class="columns">
+            <div class="column is-5">
+                <div class="card">
+                    <header class="card-header">
+                      <p class="card-header-title is-centered">
+                        <span class="title is-5">Pattern Graph</span>
+                      </p>
+                    </header>
+                    <div class="card-content">
+                        <div id="patterngraph" style="width: 460px;height:570px; margin-left: auto; margin-right: auto;"></div>
+                    </div>
+                    <footer class="card-footer">
+                        <a href="/query/chat/" class="card-footer-item is-dark">Clean</a>
+                        <a href="/query/config/" class="card-footer-item is-dark">Search</a>
+                    </footer>
+                </div>
+            </div>
+            <div class="column is-7">
+                <div class="card">
+                    <header class="card-header">
+                        <div class="card-header-title is-centered">
+                            <p class="title is-5">Chat</p>
+                        </div>
+                    </header>
+                    <div class="card-content has-background-light" id="message-container" style="height: 590px; overflow-y: auto;">
+                        <div class="field is-horizontal is-justify-content-left">
+                            <img src="{% static 'images/robat.png' %}" style="width: 45px; height: 40px;">
+                            <div class="card ml-2">
+                                <div class="card-content is-small">
+                                    We recommend the following processes to get the best interactive experience! 🎉🎉🎉<br>
+                                    <br>
+                                    <strong>Option 1:</strong><br>
+                                    1. Specify the number of graph nodes.<br>
+                                    2. Define the number of edges.<br>
+                                    3. Input the graph edges: Enter information for each edge one by one, following these steps:<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. Select the starting node.<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. Choose the ending node.<br>
+                                    4. Generate and display the graph: Click the "Send" button to create and view your graph.<br>
+                                    5. Edit (optional): You have the option to further refine the generated graph.<br>
+                                    6. Search: Finally, Click the "Search" button to query your graph.<br>
+                                    <br>
+                                    <strong>Option 2:</strong><br>
+                                    1. Start with a basic shape, such as a triangle or quadrilateral.<br>
+                                    2. Make adjustments to the graph (optional):<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;a. Add or remove vertices.<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;b. Edit edges: Add, delete, or modify edges and adjust their directions.<br>
+                                    3. Generate and display the graph: Click the "Send" button to create and view your graph.<br>
+                                    4. Edit (optional): You can continue making adjustments to the graph generated in step 2.<br>
+                                    5. Search: Finally, Click the "Search" button to query your graph.<br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="card-footer">
+                        <form class="card-footer-item field has-addons " action="#" method="post" id="chat-form">
+                            {% csrf_token %}
+                            <div class="control">
+                                <div class="select">
+                                  <select id="model" name="model">
+                                    <option value="Gemini">Gemini</option>
+                                    <option value="ChatGPT">ChatGPT</option>
+                                    <option value="Spark">Spark</option>
+                                  </select>
+                                </div>
+                            </div>
+                            <div class="control is-expanded">
+                                <input class="input is-rounded" type="search" placeholder="send a message" id="message" name="message">                            
+                            </div>
+                            <div class="control">
+                                <button type="submit" class="button is-primary">Send</button>
+                            </div>
+                        </form>
+                        <div class="mt-3"> 
+                            <button class="button is-white is-rounded" id="start-btn">
+                                <span class="icon" style="color: #84ABE5;">
+                                    <i class="fa-regular fa-microphone fa-lg"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fixed-box" id="fixed-box">
+        <div class="fixed-main">
+            <button class="fixed-close" id="close-btn"></button>
+            <div id="fixed-txt">Hello!</div>
+            <div class="fixed-icon">
+                <img src="{% static 'images/voice.png' %}" alt="" />
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        const userImageUrl = "{% static 'images/user.png' %}";
+    </script>
+    <script type="text/javascript" src="{% static 'js/chatgraph.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/crypto-js.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/voice.js' %}"></script>
+
+    <script>
+        window.onload = function () {
+            const voiceTxt = document.querySelector('#message');
+            const startBtn = document.querySelector('#start-btn');
+            const fixedBox = document.querySelector('#fixed-box');
+            const fixedTxt = document.querySelector('#fixed-txt');
+            const closeBtn = document.querySelector('#close-btn');
+            let times = null;
+
+            // 实例化迅飞语音听写（流式版）WebAPI
+            const voice = new Voice({
+
+                // 服务接口认证信息 注：apiKey 和 apiSecret 的长度都差不多，请要填错哦，！
+                appId: 'cb173188',
+                apiSecret: 'YWVhOWY5MWU1MmYxYzRhNTFmMDAwMDZm', 
+                apiKey: '323095d8aab144913a068c2e848388d4',
+                // 注：要获取以上3个参数，请到迅飞开放平台：https://www.xfyun.cn/services/voicedictation 【注：这是我的迅飞语音听写（流式版）每天服务量500（也就是调500次），如果你需求里大请购买服务量：https://www.xfyun.cn/services/voicedictation?target=price】
+
+                onWillStatusChange: function (oldStatus, newStatus) {
+                    //可以在这里进行页面中一些交互逻辑处理：注：倒计时（语音听写只有60s）,录音的动画，按钮交互等！
+                    fixedBox.style.display = 'block';
+                },
+                onTextChange: function (text) {
+                    //监听识别结果的变化
+                    voiceTxt.value = text;
+                    fixedTxt.innerText = text;
+
+                    // 3秒钟内没有说话，就自动关闭
+                    if (text) {
+                        clearTimeout(times);
+                        times = setTimeout(() => {
+                            this.stop(); // voice.stop();
+                            fixedBox.style.display = 'none';
+                        }, 3000);
+                    };
+                }
+            });
+
+            // 开始识别
+            startBtn['onclick'] = function () {
+                voice.start();
+            };
+
+            // 关闭识别
+            closeBtn['onclick'] = function () {
+                voice.stop();
+                fixedBox.style.display = 'none';
+            };
+
+            getPattern();
+        };
+    </script>
+    <script type="text/javascript">
+        // 添加表单提交事件的监听器
+        document.getElementById('chat-form').addEventListener('submit', function(event) {
+            // 阻止默认的表单提交行为
+            event.preventDefault();
+
+            // 获取消息输入框的值
+            const modelInputDom = document.getElementById('model');
+            const model = modelInputDom.value;
+            const messageInputDom = document.getElementById('message');
+            const message = messageInputDom.value;
+            // console.log(model);
+            // console.log(message);
+            // 检查消息是否为空
+            if (message.trim() !== '') {
+                // 创建要插入的 HTML 代码
+                const messageHtml = `
+                    <div class="field is-horizontal is-justify-content-right">
+                        <div class="card mr-2">
+                            <div class="card-content">${message}</div>
+                        </div>
+                        <img src="${userImageUrl}" alt="Logo" style="width: 45px; height: 40px;">
+                    </div>
+                `;
+
+                // 将消息HTML添加到消息容器中
+                const messageContainer = document.getElementById('message-container');
+                messageContainer.innerHTML += messageHtml;
+
+                //传输数据
+                $.ajax({
+                url: '/query/sendMessage/',
+                type: 'POST',
+                data: $('#chat-form').serialize(),
+                success: function(response){
+                    var obj = JSON.parse(response);
+                    console.log(obj);
+                    var res = processPattern(obj.pattern_params.vertice_num, obj.pattern_params.pattern, obj.pattern_params.pattern_label);
+                    var nodedatas = res[0];
+                    var linkdatas = res[1];
+                    console.log(nodedatas);
+                    console.log(linkdatas);
+                    patChart.setOption({
+                    series: [{
+                        data: nodedatas,
+                        links: linkdatas
+                    }]
+                    });
+                    if (obj.pattern_params.vertice_num == -1) {
+                        alert('received message error!');
+                    }
+                    const messageHtml = `
+                        <div class="field is-horizontal is-justify-content-left">
+                            <img src="{% static 'images/robat.png' %}" style="width: 45px; height: 40px;">
+                            <div class="card ml-2">
+                                <div class="card-content">
+                                    The current graph has ${obj.pattern_params.vertice_num} vertices, and the edge list is [${obj.pattern_params.pattern}].
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    messageContainer.innerHTML += messageHtml;
+                },
+                error: function(error){
+                    console.log(error);
+                }
+                });
+                
+                // 清空消息输入框
+                messageInputDom.value = '';
+            } else {
+                alert('Please input a message!');
+            }
+        });
+        // window.onload = function () {
+        //   getPattern();
+        // }
+    </script>
+
+
+</body>
+
+</html>

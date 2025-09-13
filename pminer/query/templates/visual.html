@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Query</title>
+    <script src="https://kit.fontawesome.com/3c087a02fd.js" crossorigin="anonymous"></script>
+    <script src="{% static 'plugins/echarts/echarts.min.js' %}"></script>
+    <!-- <script src="{% static 'plugins/echarts/shine.js' %}"></script> -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+    <!-- Bulma Version 0.9.x-->
+    <link rel="stylesheet" type="text/css" href="{% static 'plugins/bluma/bulma.min.css' %}"/>
+    <style>
+        body {
+            background-color: #F2F6FA;
+        }
+        .boxNoBorder {
+          border: 0; 
+          padding: 0;
+      }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+  <nav class="navbar mt-2">
+    <div class="container">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="https://github.com/CGCL-codes/PMiner">
+              <!-- <span class="icon" style="color: #84ABE5; margin-right: 15px;">
+                <i class="fa-brands fa-github-alt fa-3x"></i>
+              </span> -->
+              <h1 class="title">XMiner</h1>
+            </a>
+            <span class="navbar-burger burger" data-target="navbarMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </div>
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-end">
+                <a class="navbar-item" href="/query/">
+                    <span class="icon">
+                        <i class="fa fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="/query/chat/">
+                    <span class="icon">
+                        <i class="fa fa-comments"></i>
+                    </span>
+                    <span>Chat</span>
+                </a>
+                <a class="navbar-item" href="/query/config/">
+                    <span class="icon">
+                      <i class="fa fa-clipboard-question"></i>                    </span>
+                    <span>Query</span>
+                </a>
+                <a class="navbar-item" href="#">
+                    <span class="icon">
+                        <i class="fa fa-user"></i>
+                    </span>
+                    <span>Contact</span>
+                </a>
+                <span class="navbar-item">
+                    <a class="button is-success is-outlined" href="https://github.com/CGCL-codes/PMiner">
+                        <span class="icon">
+                          <i class="fa fa-github"></i>
+                        </span>
+                        <span>Download</span>
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <div class="columns">
+        <div class="column is-4">
+          <div class="box">
+            <p style="text-align: center;" class="title is-5">Configuration</p>
+            <form id="myForm">
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label" for="dataset">Dataset</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control is-expanded">
+                      <div class="select is-fullwidth">
+                        <select name="dataset" id="dataset">
+                          <option value="none"></option>
+                          <option value="Wiki-Vote">Wiki-Vote</option>
+                          <option value="network">network</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label">
+                  <label class="label" for="block_size"></label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control is-expanded">
+                      <div id="file-js-example" class="file has-name is-fullwidth">
+                        <label class="file-label">
+                          <input class="file-input" type="file" name="upload_dataset">
+                          <span class="file-cta">
+                            <span class="file-icon">
+                              <i class="fas fa-upload"></i>
+                            </span>
+                            <span class="file-label">
+                              upload
+                            </span>
+                          </span>
+                          <span class="file-name">
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label">
+                  <label class="label" for="thread_num">Thread Num</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <input class="input" type="text" placeholder="1-28" name="thread_num" id="thread_num">
+                      <p id="thread_error" class="help is-danger error_ms"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label">
+                  <label class="label" for="block_size">Block Size</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <input class="input" type="text" placeholder="100000" type="text"  name="block_size" id="block_size">
+                      <p id="block_error" class="help is-danger error_ms"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <div style="text-align: right;">
+              <button class="button is-primary" onclick="confbtn()">Submit</button>
+            </div>           
+          </div>
+          <div class="box" style="margin-top: 2.25rem;">
+            <p style="text-align: center;" class="title is-5">Pattern Graph</p>
+            <div id="patterngraph" style="width: 380px;height:328px; margin-left: auto; margin-right: auto;"></div>
+          </div>
+        </div>
+        <div class="column is-8 ml-5">
+          <div class="box" style="width: 855px; height: 100px; padding: 1rem;">
+            <div class="level">
+              <div class="level-item has-text-centered">
+                <div>
+                  <p class="heading has-text-weight-semibold is-size-5">Time</p>
+                  <p id="costTime" class="title"></p>
+                </div>
+              </div>
+              <div class="level-item has-text-centered">
+                <div>
+                  <p class="heading has-text-weight-semibold is-size-5">Total</p>
+                  <p id="finalCount" class="title"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="column is-half is-narrow">
+              <div class="box boxNoBorder" style="width: 400px; height: 320px; ">
+                <div id="subgraph0" style="width: 400px;height:320px;"></div>
+              </div>
+              <div class="box boxNoBorder" style="width: 400px; height: 320px;">
+                <div id="subgraph1" style="width: 400px;height:320px;"></div>
+              </div>
+            </div>
+            <div class="column is-half is-narrow">
+              <div class="box boxNoBorder" style="width: 400px; height: 320px;">
+                <div id="subgraph2" style="width: 400px;height:320px;"></div>
+              </div>
+              <div class="box boxNoBorder" style="width: 400px; height: 320px;">
+                <div id="subgraph3" style="width: 400px;height:320px;"></div>
+              </div>
+            </div>
+            <!-- <div class="column is-one-three is-narrow">
+              <div class="box boxNoBorder" style="width: 280px; height: 300px;">
+                <div id="subgraph4" style="width: 280px;height:300px;"></div>
+              </div>
+              <div class="box boxNoBorder" style="width: 280px; height: 300px;">
+                <div id="subgraph5" style="width: 280px;height:300px;"></div>
+              </div>
+            </div> -->
+          </div>
+
+          <nav class="pagination" role="navigation" aria-label="pagination" id="paginationControls">
+            <!-- 如果当前页还有上一页，显示一个上一页的按钮 -->
+            <button class="pagination-previous button is-primary is-light" onclick="changePage(-1)">Prev</button>
+            <!-- 如果当前页还有下一页，显示一个下一页的按钮 -->
+            <button class="pagination-next button is-primary is-light" onclick="changePage(1)">Next</button>
+          </nav>
+          
+        </div>
+    </div>
+  </section>
+
+  <script type="text/javascript" src="{% static 'js/chatgraph.js' %}"></script>
+  <script type="text/javascript" src="{% static 'js/draw.js' %}"></script>
+  <script>
+    const fileInput = document.querySelector('#file-js-example input[type=file]');
+    fileInput.onchange = () => {
+      if (fileInput.files.length > 0) {
+        const fileName = document.querySelector('#file-js-example .file-name');
+        fileName.textContent = fileInput.files[0].name;
+      }
+    }
+  </script>
+</body>
+
+</html>

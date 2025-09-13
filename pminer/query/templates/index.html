@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Index</title>
+    <!-- icons -->
+    <script src="https://kit.fontawesome.com/3c087a02fd.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+    <!-- Bulma Version 0.9.x-->
+    <link rel="stylesheet" type="text/css" href="{% static 'plugins/bluma/bulma.min.css' %}"/>
+    <style>
+        body {
+            background-color: #F2F6FA;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero is-fullheight" >
+        <div class="hero-head">
+            <nav class="navbar mt-2">
+                <div class="container">
+                    <div class="navbar-brand">
+                        <a class="navbar-item" href="https://github.com/CGCL-codes/PMiner">
+                            <h1 class="title">XMiner</h1>
+                        </a>
+                        <span class="navbar-burger burger" data-target="navbarMenu">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </div>
+                    <div id="navbarMenu" class="navbar-menu">
+                        <div class="navbar-end">
+                            <a class="navbar-item" href="/query/">
+                                <span class="icon">
+                                    <i class="fa fa-home"></i>
+                                </span>
+                                <span>Home</span>
+                            </a>
+                            <a class="navbar-item" href="/query/chat/">
+                                <span class="icon">
+                                    <i class="fa fa-comments"></i>
+                                </span>
+                                <span>Chat</span>
+                            </a>
+                            <a class="navbar-item" href="/query/config/">
+                                <span class="icon">
+                                  <i class="fa fa-clipboard-question"></i>                    </span>
+                                <span>Query</span>
+                            </a>
+                            <a class="navbar-item" href="#">
+                                <span class="icon">
+                                    <i class="fa fa-user"></i>
+                                </span>
+                                <span>Contact</span>
+                            </a>
+                            <span class="navbar-item">
+                                <a class="button is-success is-outlined" href="https://github.com/CGCL-codes/PMiner">
+                                    <span class="icon">
+                                      <i class="fa fa-github"></i>
+                                    </span>
+                                    <span>Download</span>
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+              </nav>
+        </div>
+
+            <div class="hero-body">
+                <div class="container has-text-centered">
+                    <div class="column is-6 is-offset-3 ">
+                        <h1 class="title is-size-1 mb-6">
+                            Hello, I'm XMiner.<br> 
+                        </h1>
+                        <h2 class="subtitle is-size-4 mt-4 mb-6 is-family-sans-serif">
+                            XMiner is a subgraph query system based on <strong>ChatGPT</strong> and <strong>pattern reduction algorithm</strong>.
+                            I can help you to find the subgraph you want in a large graph database.
+                        </h2> 
+                    </div>
+                    <div>
+                        <a class="button is-danger is-large" href="chat/">
+                            <span>
+                                <i class="fa fa-hand-point-right"></i>
+                            </span>
+                            <span>Get Start</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </section>
+</body>
+
+</html>
